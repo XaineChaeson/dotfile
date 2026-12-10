@@ -79,6 +79,7 @@ Applies when coordinating multi-step work interactively; a leaf worker running a
 - A brief is a contract: complete cases, the source of expected values, what must not change, and a checkable result. A case the contract missed is a design defect.
 - Keep cross-piece coordination, conversation context, and judgement calls with the coordinator; verify every delegate's result the same way.
 - Independent review runs read-only in a fresh session without the author's conclusions, preferably on a different executor.
+- Never dispatch UI work, aesthetic judgement, or visual verification to a non-multimodal or low-aesthetic executor.
 - Concrete dispatch mechanisms (Tycho tasks, cluster orchestration, or local scripts) belong in their own skills or platforms, not here.
 
 ## Subagents
@@ -96,6 +97,9 @@ Applies when coordinating multi-step work interactively; a leaf worker running a
 
 ## Working hygiene
 
+- Verify any non-trivial frontend change with real-browser captures on production-scale dense data and
+  inspect every screenshot multimodally; major UI redesigns require an independent read-only
+  cross-model `SHIP` verdict before release.
 - When a task or iteration ends, remove the temporary outputs that you or agents you delegated to
   created: anything that is neither a deliverable nor needed to resume or reproduce the work. Ask before
   deleting anything you did not create.
